@@ -10,6 +10,38 @@ import {
 import rawPropertyData from "@/data-property.json";
 import rawFaqData from "@/data-faq.json";
 
+type RawProperty = {
+  id: string;
+  title: string;
+  type: string;
+  status: string;
+  price_idr?: number;
+  price_idr_per_month?: number;
+  price_idr_per_night?: number;
+  price_idr_per_year?: number;
+  location: {
+    city: string;
+    area: string;
+    province: string;
+  };
+  bedrooms?: number;
+  bathrooms?: number;
+  availability: boolean;
+  features: string[];
+  description: string;
+  agent: {
+    name: string;
+    phone: string;
+  };
+};
+
+type RawFaq = {
+  id: string;
+  question: string;
+  answer: string;
+  keywords: string[];
+};
+
 export type Property = {
   id: string;
   name: string;
@@ -28,8 +60,6 @@ export type Property = {
     phone: string;
   };
 };
-
-type RawProperty = (typeof rawPropertyData.properties)[number];
 
 export type Faq = {
   id: string;
@@ -51,34 +81,36 @@ function formatIdr(value: number) {
 }
 
 function getPrice(property: RawProperty) {
-  if ("price_idr_per_month" in property) {
+  if (typeof property.price_idr_per_month === "number") {
     return {
       value: property.price_idr_per_month,
       label: `${formatIdr(property.price_idr_per_month)} / month`
     };
   }
 
-  if ("price_idr_per_night" in property) {
+  if (typeof property.price_idr_per_night === "number") {
     return {
       value: property.price_idr_per_night,
       label: `${formatIdr(property.price_idr_per_night)} / night`
     };
   }
 
-  if ("price_idr_per_year" in property) {
+  if (typeof property.price_idr_per_year === "number") {
     return {
       value: property.price_idr_per_year,
       label: `${formatIdr(property.price_idr_per_year)} / year`
     };
   }
 
+  const salePrice = property.price_idr ?? 0;
+
   return {
-    value: property.price_idr,
-    label: formatIdr(property.price_idr)
+    value: salePrice,
+    label: formatIdr(salePrice)
   };
 }
 
-export const properties: Property[] = rawPropertyData.properties.map((property) => {
+export const properties: Property[] = (rawPropertyData.properties as unknown as RawProperty[]).map((property) => {
   const price = getPrice(property);
 
   return {
@@ -89,8 +121,8 @@ export const properties: Property[] = rawPropertyData.properties.map((property) 
     price: price.value,
     priceLabel: price.label,
     location: `${property.location.area}, ${property.location.city}, ${property.location.province}`,
-    bedrooms: "bedrooms" in property ? property.bedrooms : undefined,
-    bathrooms: "bathrooms" in property ? property.bathrooms : undefined,
+    bedrooms: property.bedrooms,
+    bathrooms: property.bathrooms,
     available: property.availability,
     features: property.features,
     summary: property.description,
@@ -98,7 +130,7 @@ export const properties: Property[] = rawPropertyData.properties.map((property) 
   };
 });
 
-export const faqs: Faq[] = rawFaqData.faqs;
+export const faqs: Faq[] = rawFaqData.faqs as unknown as RawFaq[];
 
 export const leads = [
   {

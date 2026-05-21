@@ -154,7 +154,7 @@ export default function AdminPage() {
                     <h3 className="font-semibold text-slate-950">{conversation.title}</h3>
                     <span className="text-xs text-slate-500">{conversation.time}</span>
                   </div>
-                  <p className="mt-3 text-sm italic leading-6 text-slate-600">"{conversation.summary}"</p>
+                  <p className="mt-3 text-sm italic leading-6 text-slate-600">{`"${conversation.summary}"`}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {conversation.tags.map((tag) => (
                       <Badge key={tag} tone={tag === "Human needed" ? "rose" : "slate"}>{tag}</Badge>
