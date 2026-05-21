@@ -1,0 +1,183 @@
+{
+  "properties": [
+    {
+      "id": "PROP-001",
+      "title": "Modern Minimalist House BSD",
+      "type": "House",
+      "status": "For Sale",
+      "price_idr": 2850000000,
+      "location": {
+        "city": "Tangerang Selatan",
+        "area": "BSD City",
+        "province": "Banten"
+      },
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "land_size_m2": 120,
+      "building_size_m2": 150,
+      "floors": 2,
+      "garage": 1,
+      "furnishing": "Semi Furnished",
+      "availability": true,
+      "features": [
+        "Smart Home",
+        "Carport",
+        "Near Mall",
+        "Near School",
+        "24H Security"
+      ],
+      "description": "Modern minimalist family house in premium BSD area with smart home system and easy toll access.",
+      "agent": {
+        "name": "Andi Wijaya",
+        "phone": "+62 812-1111-2222"
+      }
+    },
+    {
+      "id": "PROP-002",
+      "title": "Luxury Apartment SCBD",
+      "type": "Apartment",
+      "status": "For Rent",
+      "price_idr_per_month": 28000000,
+      "location": {
+        "city": "Jakarta Selatan",
+        "area": "SCBD",
+        "province": "DKI Jakarta"
+      },
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "building_size_m2": 98,
+      "floor_level": 21,
+      "furnishing": "Fully Furnished",
+      "availability": true,
+      "features": [
+        "Gym",
+        "Swimming Pool",
+        "Private Lift",
+        "Near MRT",
+        "Pet Friendly"
+      ],
+      "description": "Luxury apartment in the heart of SCBD suitable for expatriates and professionals.",
+      "agent": {
+        "name": "Cindy Natalia",
+        "phone": "+62 813-8888-9999"
+      }
+    },
+    {
+      "id": "PROP-003",
+      "title": "Affordable House Bekasi",
+      "type": "House",
+      "status": "For Sale",
+      "price_idr": 780000000,
+      "location": {
+        "city": "Bekasi",
+        "area": "Jatiasih",
+        "province": "Jawa Barat"
+      },
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "land_size_m2": 72,
+      "building_size_m2": 60,
+      "floors": 1,
+      "garage": 1,
+      "furnishing": "Unfurnished",
+      "availability": true,
+      "features": [
+        "Near Toll",
+        "Near School",
+        "Flood Free"
+      ],
+      "description": "Affordable starter home perfect for young families with strategic location near Jakarta access.",
+      "agent": {
+        "name": "Rudi Hartono",
+        "phone": "+62 821-7777-6666"
+      }
+    },
+    {
+      "id": "PROP-004",
+      "title": "Villa Ubud Bali",
+      "type": "Villa",
+      "status": "For Rent",
+      "price_idr_per_night": 4500000,
+      "location": {
+        "city": "Gianyar",
+        "area": "Ubud",
+        "province": "Bali"
+      },
+      "bedrooms": 4,
+      "bathrooms": 4,
+      "land_size_m2": 450,
+      "building_size_m2": 380,
+      "floors": 2,
+      "garage": 2,
+      "furnishing": "Fully Furnished",
+      "availability": true,
+      "features": [
+        "Private Pool",
+        "Rice Field View",
+        "Smart TV",
+        "Wifi",
+        "Daily Cleaning"
+      ],
+      "description": "Luxury tropical villa with private pool and peaceful rice field scenery in Ubud.",
+      "agent": {
+        "name": "Made Saputra",
+        "phone": "+62 878-5555-4444"
+      }
+    },
+    {
+      "id": "PROP-005",
+      "title": "Cozy Apartment Surabaya Barat",
+      "type": "Apartment",
+      "status": "For Sale",
+      "price_idr": 950000000,
+      "location": {
+        "city": "Surabaya",
+        "area": "Pakuwon",
+        "province": "Jawa Timur"
+      },
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "building_size_m2": 42,
+      "floor_level": 15,
+      "furnishing": "Fully Furnished",
+      "availability": false,
+      "features": [
+        "City View",
+        "Gym",
+        "Mall Access",
+        "Near Campus"
+      ],
+      "description": "Compact modern apartment suitable for students or young professionals.",
+      "agent": {
+        "name": "Felicia Tan",
+        "phone": "+62 811-3333-2222"
+      }
+    },
+    {
+      "id": "PROP-006",
+      "title": "Industrial Warehouse Cikarang",
+      "type": "Warehouse",
+      "status": "For Rent",
+      "price_idr_per_year": 950000000,
+      "location": {
+        "city": "Bekasi",
+        "area": "Cikarang",
+        "province": "Jawa Barat"
+      },
+      "land_size_m2": 2500,
+      "building_size_m2": 2000,
+      "availability": true,
+      "features": [
+        "Loading Dock",
+        "Truck Access",
+        "24H Security",
+        "Industrial Zone"
+      ],
+      "description": "Strategic warehouse for logistics and industrial operations near toll road.",
+      "agent": {
+        "name": "Hendra Kurniawan",
+        "phone": "+62 852-9999-8888"
+      }
+    }
+  ]
+}

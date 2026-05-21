@@ -1,0 +1,40 @@
+{
+  "faqs": [
+    {
+      "id": "office-hours",
+      "question": "What are your office hours?",
+      "answer": "Our office hours are Monday to Friday, 9:00 AM to 6:00 PM. Saturday and Sunday viewings are available by appointment.",
+      "keywords": ["office", "hours", "open", "opening", "weekend", "saturday", "sunday"]
+    },
+    {
+      "id": "viewing-process",
+      "question": "How do I schedule a viewing?",
+      "answer": "To schedule a viewing, share the property you like, your preferred date and time, your name, and your phone number. Our agent will confirm the viewing slot.",
+      "keywords": ["viewing", "schedule", "tour", "visit", "appointment", "lihat", "survey"]
+    },
+    {
+      "id": "required-documents",
+      "question": "What documents are required?",
+      "answer": "For most property applications, please prepare a valid ID, proof of income or employment, contact details, and any company documents if the buyer or tenant is a business.",
+      "keywords": ["document", "documents", "required", "apply", "application", "ktp", "income", "dokumen"]
+    },
+    {
+      "id": "lead-capture",
+      "question": "What lead information do you need?",
+      "answer": "For basic lead capture, we need your name, phone number, preferred location, budget, property type, and desired viewing schedule.",
+      "keywords": ["lead", "contact", "phone", "name", "budget", "capture", "info"]
+    },
+    {
+      "id": "property-availability",
+      "question": "How do I check property availability?",
+      "answer": "You can ask about availability by location, property type, bedroom count, or budget. The demo will check the mock property database and show matching available listings.",
+      "keywords": ["availability", "available", "stock", "listing", "property", "properties", "unit"]
+    },
+    {
+      "id": "human-escalation",
+      "question": "When should the chatbot escalate to a human?",
+      "answer": "The chatbot should escalate to a human agent for price negotiation, legal advice, financing decisions, custom contract terms, or complex ownership questions.",
+      "keywords": ["human", "agent", "escalate", "negotiation", "legal", "contract", "financing"]
+    }
+  ]
+}
