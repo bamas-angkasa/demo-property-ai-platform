@@ -1,182 +1,103 @@
 {
   "properties": [
     {
-      "id": "PROP-001",
-      "title": "Modern Minimalist House BSD",
-      "type": "House",
-      "status": "For Sale",
-      "price_idr": 2850000000,
-      "location": {
-        "city": "Tangerang Selatan",
-        "area": "BSD City",
-        "province": "Banten"
+      "id": "STRAT-001",
+      "title": "Southeast Asia Growth Equity Fund",
+      "type": "Growth Equity",
+      "status": "Open for Qualified Investors",
+      "minimum_commitment_usd": 250000,
+      "target_profile": "Accredited investors, family offices, and institutional allocators seeking exposure to established private companies in Southeast Asia.",
+      "focus": {
+        "region": "Southeast Asia",
+        "sector": "Technology-enabled services, consumer, healthcare, and financial infrastructure",
+        "stage": "Growth"
       },
-      "bedrooms": 3,
-      "bathrooms": 2,
-      "land_size_m2": 120,
-      "building_size_m2": 150,
-      "floors": 2,
-      "garage": 1,
-      "furnishing": "Semi Furnished",
       "availability": true,
       "features": [
-        "Smart Home",
-        "Carport",
-        "Near Mall",
-        "Near School",
-        "24H Security"
+        "Quarterly investor updates",
+        "Portfolio reporting",
+        "Institutional due diligence pack",
+        "Relationship manager review"
       ],
-      "description": "Modern minimalist family house in premium BSD area with smart home system and easy toll access.",
-      "agent": {
-        "name": "Andi Wijaya",
-        "phone": "+62 812-1111-2222"
+      "description": "A mock growth equity strategy focused on profitable or near-profitable companies with regional expansion potential.",
+      "relationship_manager": {
+        "name": "Investor Relations Team",
+        "email": "ir@example.com"
       }
     },
     {
-      "id": "PROP-002",
-      "title": "Luxury Apartment SCBD",
-      "type": "Apartment",
-      "status": "For Rent",
-      "price_idr_per_month": 28000000,
-      "location": {
-        "city": "Jakarta Selatan",
-        "area": "SCBD",
-        "province": "DKI Jakarta"
+      "id": "STRAT-002",
+      "title": "Private Credit Income Strategy",
+      "type": "Private Credit",
+      "status": "By Invitation",
+      "minimum_commitment_usd": 500000,
+      "target_profile": "High-net-worth investors and family offices looking for income-oriented private market exposure.",
+      "focus": {
+        "region": "Asia Pacific",
+        "sector": "Asset-backed lending and senior secured credit",
+        "stage": "Private credit"
       },
-      "bedrooms": 2,
-      "bathrooms": 2,
-      "building_size_m2": 98,
-      "floor_level": 21,
-      "furnishing": "Fully Furnished",
       "availability": true,
       "features": [
-        "Gym",
-        "Swimming Pool",
-        "Private Lift",
-        "Near MRT",
-        "Pet Friendly"
+        "Monthly performance summary",
+        "Risk committee oversight",
+        "Secured credit exposure",
+        "Suitability review required"
       ],
-      "description": "Luxury apartment in the heart of SCBD suitable for expatriates and professionals.",
-      "agent": {
-        "name": "Cindy Natalia",
-        "phone": "+62 813-8888-9999"
+      "description": "A mock private credit strategy designed for investors prioritizing downside protection and recurring income.",
+      "relationship_manager": {
+        "name": "Investor Relations Team",
+        "email": "ir@example.com"
       }
     },
     {
-      "id": "PROP-003",
-      "title": "Affordable House Bekasi",
-      "type": "House",
-      "status": "For Sale",
-      "price_idr": 780000000,
-      "location": {
-        "city": "Bekasi",
-        "area": "Jatiasih",
-        "province": "Jawa Barat"
+      "id": "STRAT-003",
+      "title": "Secondaries Opportunity Program",
+      "type": "Secondaries",
+      "status": "Pipeline Review",
+      "minimum_commitment_usd": 1000000,
+      "target_profile": "Institutional investors and larger family offices seeking diversified private equity exposure with shorter duration.",
+      "focus": {
+        "region": "Global",
+        "sector": "Diversified private equity secondaries",
+        "stage": "Secondary transactions"
       },
-      "bedrooms": 2,
-      "bathrooms": 1,
-      "land_size_m2": 72,
-      "building_size_m2": 60,
-      "floors": 1,
-      "garage": 1,
-      "furnishing": "Unfurnished",
       "availability": true,
       "features": [
-        "Near Toll",
-        "Near School",
-        "Flood Free"
+        "Shorter duration exposure",
+        "Diversified underlying portfolios",
+        "Investment committee review",
+        "Detailed data room access"
       ],
-      "description": "Affordable starter home perfect for young families with strategic location near Jakarta access.",
-      "agent": {
-        "name": "Rudi Hartono",
-        "phone": "+62 821-7777-6666"
+      "description": "A mock secondaries program focused on acquiring interests in mature private market portfolios.",
+      "relationship_manager": {
+        "name": "Investment Team",
+        "email": "investments@example.com"
       }
     },
     {
-      "id": "PROP-004",
-      "title": "Villa Ubud Bali",
-      "type": "Villa",
-      "status": "For Rent",
-      "price_idr_per_night": 4500000,
-      "location": {
-        "city": "Gianyar",
-        "area": "Ubud",
-        "province": "Bali"
+      "id": "STRAT-004",
+      "title": "Real Assets Co-Investment Mandate",
+      "type": "Real Assets",
+      "status": "Selective Allocation",
+      "minimum_commitment_usd": 750000,
+      "target_profile": "Investors seeking selective exposure to infrastructure, logistics, and operating real asset platforms.",
+      "focus": {
+        "region": "Indonesia and Southeast Asia",
+        "sector": "Infrastructure, logistics, and operating real assets",
+        "stage": "Co-investment"
       },
-      "bedrooms": 4,
-      "bathrooms": 4,
-      "land_size_m2": 450,
-      "building_size_m2": 380,
-      "floors": 2,
-      "garage": 2,
-      "furnishing": "Fully Furnished",
       "availability": true,
       "features": [
-        "Private Pool",
-        "Rice Field View",
-        "Smart TV",
-        "Wifi",
-        "Daily Cleaning"
+        "Deal-by-deal review",
+        "Co-investment memo",
+        "Operational diligence",
+        "Human approval before outreach"
       ],
-      "description": "Luxury tropical villa with private pool and peaceful rice field scenery in Ubud.",
-      "agent": {
-        "name": "Made Saputra",
-        "phone": "+62 878-5555-4444"
-      }
-    },
-    {
-      "id": "PROP-005",
-      "title": "Cozy Apartment Surabaya Barat",
-      "type": "Apartment",
-      "status": "For Sale",
-      "price_idr": 950000000,
-      "location": {
-        "city": "Surabaya",
-        "area": "Pakuwon",
-        "province": "Jawa Timur"
-      },
-      "bedrooms": 1,
-      "bathrooms": 1,
-      "building_size_m2": 42,
-      "floor_level": 15,
-      "furnishing": "Fully Furnished",
-      "availability": false,
-      "features": [
-        "City View",
-        "Gym",
-        "Mall Access",
-        "Near Campus"
-      ],
-      "description": "Compact modern apartment suitable for students or young professionals.",
-      "agent": {
-        "name": "Felicia Tan",
-        "phone": "+62 811-3333-2222"
-      }
-    },
-    {
-      "id": "PROP-006",
-      "title": "Industrial Warehouse Cikarang",
-      "type": "Warehouse",
-      "status": "For Rent",
-      "price_idr_per_year": 950000000,
-      "location": {
-        "city": "Bekasi",
-        "area": "Cikarang",
-        "province": "Jawa Barat"
-      },
-      "land_size_m2": 2500,
-      "building_size_m2": 2000,
-      "availability": true,
-      "features": [
-        "Loading Dock",
-        "Truck Access",
-        "24H Security",
-        "Industrial Zone"
-      ],
-      "description": "Strategic warehouse for logistics and industrial operations near toll road.",
-      "agent": {
-        "name": "Hendra Kurniawan",
-        "phone": "+62 852-9999-8888"
+      "description": "A mock mandate for investors interested in institutional-grade real asset opportunities.",
+      "relationship_manager": {
+        "name": "Co-Investment Desk",
+        "email": "coinvest@example.com"
       }
     }
   ]

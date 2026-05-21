@@ -26,9 +26,9 @@ export default function AdminPage() {
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
           <div>
-            <Badge>Enterprise admin</Badge>
-            <h1 className="mt-4 text-4xl font-bold text-slate-950 sm:text-5xl">Operational Overview</h1>
-            <p className="mt-3 text-lg text-slate-600">Real-time management of your AI-driven property ecosystem.</p>
+            <Badge>Investor operations admin</Badge>
+            <h1 className="mt-4 text-4xl font-bold text-slate-950 sm:text-5xl">Investor Operations Overview</h1>
+            <p className="mt-3 text-lg text-slate-600">Track investor inquiries, meetings, conversations, and AI action logs.</p>
           </div>
           <div className="flex gap-3">
             <Button variant="secondary">
@@ -47,7 +47,7 @@ export default function AdminPage() {
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle className="flex items-center gap-2">
                 <UsersRound className="h-5 w-5 text-blue-600" />
-                Active Leads
+                Active Investor Inquiries
               </CardTitle>
               <Badge>24 new today</Badge>
             </CardHeader>
@@ -56,10 +56,10 @@ export default function AdminPage() {
                 <table className="w-full min-w-[720px] text-left">
                   <thead className="bg-slate-50 font-mono text-xs uppercase tracking-widest text-slate-500">
                     <tr>
-                      <th className="px-6 py-4">Lead name</th>
+                      <th className="px-6 py-4">Investor name</th>
                       <th className="px-6 py-4">Contact</th>
-                      <th className="px-6 py-4">Property interest</th>
-                      <th className="px-6 py-4">Budget</th>
+                      <th className="px-6 py-4">Strategy interest</th>
+                      <th className="px-6 py-4">Allocation</th>
                       <th className="px-6 py-4">Status</th>
                     </tr>
                   </thead>
@@ -92,7 +92,7 @@ export default function AdminPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <CalendarDays className="h-5 w-5 text-blue-600" />
-                Upcoming Viewings
+                Upcoming Investor Meetings
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-5">
@@ -106,7 +106,7 @@ export default function AdminPage() {
                   <p className="text-sm text-slate-500">With: {appointment.person}</p>
                 </div>
               ))}
-              <Button variant="secondary" className="w-full">Schedule New Appointment</Button>
+              <Button variant="secondary" className="w-full">Prepare New Meeting Request</Button>
             </CardContent>
           </Card>
         </div>
@@ -116,7 +116,7 @@ export default function AdminPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Bot className="h-5 w-5 text-blue-600" />
-                Autonomous Agent Logs
+                AI Action Logs
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-5">
@@ -168,7 +168,7 @@ export default function AdminPage() {
 
         <div className="mt-12 flex items-center justify-between border-t border-slate-200 pt-8 text-sm text-slate-500">
           <p>
-            <span className="font-bold text-slate-950">Prop<span className="text-blue-600">AI</span></span> Technologies
+            <span className="font-bold text-slate-950">Investor<span className="text-blue-600">AI</span></span> Operations
           </p>
           <p className="flex items-center gap-2">
             <Settings className="h-4 w-4" />

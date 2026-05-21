@@ -2,36 +2,33 @@ import {
   Bot,
   CalendarCheck,
   ClipboardCheck,
-  Home,
+  FileText,
   Mail,
   Search,
+  ShieldCheck,
   UserCheck
 } from "lucide-react";
 import rawPropertyData from "@/data-property.json";
 import rawFaqData from "@/data-faq.json";
 
-type RawProperty = {
+type RawInvestmentStrategy = {
   id: string;
   title: string;
   type: string;
   status: string;
-  price_idr?: number;
-  price_idr_per_month?: number;
-  price_idr_per_night?: number;
-  price_idr_per_year?: number;
-  location: {
-    city: string;
-    area: string;
-    province: string;
+  minimum_commitment_usd: number;
+  target_profile: string;
+  focus: {
+    region: string;
+    sector: string;
+    stage: string;
   };
-  bedrooms?: number;
-  bathrooms?: number;
   availability: boolean;
   features: string[];
   description: string;
-  agent: {
+  relationship_manager: {
     name: string;
-    phone: string;
+    email: string;
   };
 };
 
@@ -42,22 +39,21 @@ type RawFaq = {
   keywords: string[];
 };
 
-export type Property = {
+export type InvestmentStrategy = {
   id: string;
   name: string;
   type: string;
   status: string;
-  price: number;
-  priceLabel: string;
-  location: string;
-  bedrooms?: number;
-  bathrooms?: number;
+  minimumCommitment: number;
+  minimumCommitmentLabel: string;
+  focus: string;
+  targetProfile: string;
   available: boolean;
   features: string[];
   summary: string;
-  agent: {
+  relationshipManager: {
     name: string;
-    phone: string;
+    email: string;
   };
 };
 
@@ -68,160 +64,125 @@ export type Faq = {
   keywords: string[];
 };
 
-function formatIdr(value: number) {
-  if (value >= 1_000_000_000) {
-    return `Rp ${(value / 1_000_000_000).toFixed(value % 1_000_000_000 === 0 ? 0 : 2)}B`;
-  }
-
-  if (value >= 1_000_000) {
-    return `Rp ${(value / 1_000_000).toFixed(value % 1_000_000 === 0 ? 0 : 0)}M`;
-  }
-
-  return `Rp ${value.toLocaleString("id-ID")}`;
+function formatUsd(value: number) {
+  return `$${value.toLocaleString("en-US")}`;
 }
 
-function getPrice(property: RawProperty) {
-  if (typeof property.price_idr_per_month === "number") {
-    return {
-      value: property.price_idr_per_month,
-      label: `${formatIdr(property.price_idr_per_month)} / month`
-    };
-  }
+export const investmentStrategies: InvestmentStrategy[] = (
+  rawPropertyData.properties as unknown as RawInvestmentStrategy[]
+).map((strategy) => ({
+  id: strategy.id,
+  name: strategy.title,
+  type: strategy.type,
+  status: strategy.status,
+  minimumCommitment: strategy.minimum_commitment_usd,
+  minimumCommitmentLabel: formatUsd(strategy.minimum_commitment_usd),
+  focus: `${strategy.focus.stage} | ${strategy.focus.region}`,
+  targetProfile: strategy.target_profile,
+  available: strategy.availability,
+  features: strategy.features,
+  summary: strategy.description,
+  relationshipManager: strategy.relationship_manager
+}));
 
-  if (typeof property.price_idr_per_night === "number") {
-    return {
-      value: property.price_idr_per_night,
-      label: `${formatIdr(property.price_idr_per_night)} / night`
-    };
-  }
-
-  if (typeof property.price_idr_per_year === "number") {
-    return {
-      value: property.price_idr_per_year,
-      label: `${formatIdr(property.price_idr_per_year)} / year`
-    };
-  }
-
-  const salePrice = property.price_idr ?? 0;
-
-  return {
-    value: salePrice,
-    label: formatIdr(salePrice)
-  };
-}
-
-export const properties: Property[] = (rawPropertyData.properties as unknown as RawProperty[]).map((property) => {
-  const price = getPrice(property);
-
-  return {
-    id: property.id,
-    name: property.title,
-    type: property.type,
-    status: property.status,
-    price: price.value,
-    priceLabel: price.label,
-    location: `${property.location.area}, ${property.location.city}, ${property.location.province}`,
-    bedrooms: property.bedrooms,
-    bathrooms: property.bathrooms,
-    available: property.availability,
-    features: property.features,
-    summary: property.description,
-    agent: property.agent
-  };
-});
+// Backward-compatible alias for existing components while the POC evolves.
+export const properties = investmentStrategies;
 
 export const faqs: Faq[] = rawFaqData.faqs as unknown as RawFaq[];
 
 export const leads = [
   {
-    name: "John Doe",
-    contact: "john.d@email.com",
-    interest: "Luxury Apartment SCBD",
+    name: "Jonathan Lee",
+    contact: "jonathan.lee@familyoffice.example",
+    interest: "Private Credit Income Strategy",
     status: "New",
-    budget: "Rp 30M/mo",
-    initials: "JD"
+    budget: "$500K+",
+    initials: "JL"
   },
   {
-    name: "Sarah Richards",
-    contact: "s.richards@domain.com",
-    interest: "Modern Minimalist House BSD",
+    name: "Sarah Wijaya",
+    contact: "sarah.w@capital.example",
+    interest: "Southeast Asia Growth Equity Fund",
     status: "Qualified",
-    budget: "Rp 3B",
-    initials: "SR"
+    budget: "$1M+",
+    initials: "SW"
   },
   {
-    name: "Michael Kline",
-    contact: "m.kline@web.net",
-    interest: "Industrial Warehouse Cikarang",
+    name: "Michael Tan",
+    contact: "michael.tan@institution.example",
+    interest: "Secondaries Opportunity Program",
     status: "Followed up",
-    budget: "Rp 1B/yr",
-    initials: "MK"
+    budget: "$5M+",
+    initials: "MT"
   },
   {
-    name: "Alice Wong",
-    contact: "alice.w@tech.co",
-    interest: "Villa Ubud Bali",
-    status: "New",
-    budget: "Rp 5M/night",
-    initials: "AW"
+    name: "Anita Prasetyo",
+    contact: "anita.p@holdings.example",
+    interest: "Real Assets Co-Investment Mandate",
+    status: "Compliance review",
+    budget: "$750K+",
+    initials: "AP"
   }
 ];
 
 export const appointments = [
-  { title: "SCBD Apartment Viewing", person: "Robert Chen", time: "Today, 2:30 PM" },
-  { title: "BSD House Tour", person: "Anita Ray", time: "Tomorrow, 10:00 AM" },
-  { title: "Cikarang Warehouse Walkthrough", person: "Marcus Brown", time: "Friday, 4:15 PM" }
+  { title: "Investor Qualification Call", person: "Jonathan Lee", time: "Today, 2:30 PM" },
+  { title: "Private Credit Strategy Review", person: "Sarah Wijaya", time: "Tomorrow, 10:00 AM" },
+  { title: "Secondaries Data Room Follow-up", person: "Michael Tan", time: "Friday, 4:15 PM" }
 ];
 
 export const conversations = [
   {
-    title: "SCBD Apartment Prospect Chat #342",
-    summary: "Lead is primarily concerned with gym access, pet policy, and viewing times. High intent, ready to tour.",
-    tags: ["High intent", "Pets", "Parking"],
+    title: "Family Office Inquiry #342",
+    summary:
+      "Prospective investor asked about private credit risk controls, reporting cadence, and minimum commitment. High intent, needs relationship manager follow-up.",
+    tags: ["High intent", "Private credit", "IR review"],
     time: "2h ago"
   },
   {
-    title: "Commercial Inquiry: Office Space",
-    summary: "Assistant clarified lease duration and parking requirements. Lead requested floor plans by email.",
-    tags: ["Commercial", "Docs sent"],
+    title: "Institutional DD Request",
+    summary:
+      "Assistant clarified requested materials and flagged that data room access requires permission approval before documents are shared.",
+    tags: ["Due diligence", "Permissioned"],
     time: "5h ago"
   },
   {
-    title: "Resale Valuation: West Side",
-    summary: "AI provided initial market comparison. Seller is comparing with other agencies and needs human follow-up.",
-    tags: ["Human needed"],
+    title: "Performance Question",
+    summary:
+      "AI avoided return promises and escalated the request for historical performance discussion to a human reviewer.",
+    tags: ["Compliance", "Human needed"],
     time: "Today"
   }
 ];
 
 export const actionLogs = [
   {
-    actor: "Agent Alpha",
+    actor: "Assistant Copilot",
     time: "09:42 AM",
-    action: "Executed search for available Jakarta and BSD properties and identified 2 strong matches.",
+    action: "Matched family office inquiry to private credit and secondaries materials, then flagged suitability review.",
     icon: Search
   },
   {
-    actor: "Agent Beta",
+    actor: "IR Workflow",
     time: "08:15 AM",
-    action: "Scheduled viewing for John Doe at Luxury Apartment SCBD this Friday.",
+    action: "Created mock CRM investor profile and scheduled qualification call for Jonathan Lee.",
     icon: CalendarCheck
   },
   {
-    actor: "Agent Alpha",
+    actor: "Compliance Guardrail",
     time: "Yesterday",
-    action: "Sent follow-up nurture sequence to 15 qualified leads from last week's open house.",
-    icon: Mail
+    action: "Escalated a performance-related question before any personalized investment guidance was provided.",
+    icon: ShieldCheck
   }
 ];
 
 export const agentSteps = [
-  { id: "understand", label: "Understand goal", icon: Bot },
-  { id: "search", label: "Search matching properties", icon: Home },
-  { id: "qualify", label: "Qualify lead", icon: UserCheck },
-  { id: "crm", label: "Create mock CRM lead", icon: ClipboardCheck },
-  { id: "calendar", label: "Schedule mock viewing", icon: CalendarCheck },
-  { id: "followup", label: "Generate follow-up", icon: Mail }
+  { id: "understand", label: "Understand investor request", icon: Bot },
+  { id: "search", label: "Search approved knowledge base", icon: FileText },
+  { id: "qualify", label: "Pre-qualify investor profile", icon: UserCheck },
+  { id: "crm", label: "Create mock CRM investor record", icon: ClipboardCheck },
+  { id: "calendar", label: "Prepare meeting request", icon: CalendarCheck },
+  { id: "followup", label: "Draft compliant follow-up", icon: Mail }
 ];
 
 export const faqKnowledge = faqs.map((faq) => `${faq.question} ${faq.answer}`);

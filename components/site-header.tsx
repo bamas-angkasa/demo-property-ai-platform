@@ -10,7 +10,7 @@ export function SiteHeader() {
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
             <Building2 className="h-4 w-4" />
           </span>
-          Prop<span className="text-blue-600">AI</span>
+          Investor<span className="text-blue-600">AI</span>
         </Link>
         <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
           <Link href="/#features" className="hover:text-blue-600">Features</Link>

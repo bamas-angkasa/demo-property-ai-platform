@@ -15,7 +15,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { agentSteps, faqs, properties } from "@/lib/mock-data";
+import { agentSteps, faqs, investmentStrategies } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 
 type Mode = "chatbot" | "assistant" | "agent";
@@ -25,21 +25,21 @@ type StepState = "pending" | "running" | "completed";
 const tabs: Array<{ id: Mode; label: string; icon: typeof Bot; prompt: string }> = [
   {
     id: "chatbot",
-    label: "Chatbot Demo",
+    label: "Investor FAQ Demo",
     icon: MessageSquare,
-    prompt: "Do you have available apartments in SCBD?"
+    prompt: "What investment strategies are available?"
   },
   {
     id: "assistant",
     label: "AI Assistant Demo",
     icon: BrainCircuit,
-    prompt: "Can you recommend a 2-bedroom apartment for rent in SCBD with gym and pet friendly policy?"
+    prompt: "Can you compare the private credit and secondaries strategies for a family office?"
   },
   {
     id: "agent",
-    label: "AI Agent Demo",
+    label: "AI Workflow Demo",
     icon: Bot,
-    prompt: "Find the best matching Jakarta property, qualify me as a lead, and schedule a viewing this Friday."
+    prompt: "Pre-qualify a family office investor, create a mock CRM record, and prepare a meeting request."
   }
 ];
 
@@ -47,19 +47,19 @@ const intro: Record<Mode, Message[]> = {
   chatbot: [
     {
       role: "ai",
-      content: "Hi. I can answer property FAQs, availability, office hours, viewing steps, and capture basic lead details."
+      content: "Hi. I can answer approved investor FAQs, explain high-level strategy information, and route sensitive questions for human review."
     }
   ],
   assistant: [
     {
       role: "ai",
-      content: "Tell me your budget, location, bedrooms, and must-have amenities. I can recommend, compare, summarize, and draft follow-up."
+      content: "Share the investor type, objective, allocation range, and topic. I can compare strategies, summarize context, and draft professional follow-up."
     }
   ],
   agent: [
     {
       role: "ai",
-      content: "Give me an outcome. I will simulate the full lead workflow from search to CRM update, viewing schedule, and follow-up."
+      content: "Give me an investor operations goal. I will simulate qualification, CRM update, meeting request, compliance checks, and follow-up."
     }
   ]
 };
@@ -186,7 +186,7 @@ export function DemoConsole() {
             {loading && (
               <div className="flex items-center gap-2 text-sm text-blue-600">
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Thinking through the property data...
+                Reviewing approved investor materials...
               </div>
             )}
           </div>
@@ -195,7 +195,7 @@ export function DemoConsole() {
               value={input}
               onChange={(event) => setInput(event.target.value)}
               className="min-h-12 flex-1 rounded-lg border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100"
-              placeholder="Ask the demo..."
+              placeholder="Ask about strategies, eligibility, documents, or investor workflows..."
             />
             <Button type="submit" className="min-h-12">
               <Send className="h-4 w-4" />
@@ -224,21 +224,21 @@ export function DemoConsole() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg">
               <Sparkles className="h-5 w-5 text-blue-600" />
-              Demo Context
+              Strategy Context
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            {properties.slice(0, 3).map((property) => (
-              <div key={property.id} className="rounded-xl bg-slate-50 p-4">
+            {investmentStrategies.slice(0, 3).map((strategy) => (
+              <div key={strategy.id} className="rounded-xl bg-slate-50 p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="font-semibold text-slate-950">{property.name}</p>
+                    <p className="font-semibold text-slate-950">{strategy.name}</p>
                     <p className="mt-1 text-sm text-slate-500">
-                      {property.priceLabel} | {property.bedrooms ?? "N/A"}BR | {property.location}
+                      {strategy.type} | Min. {strategy.minimumCommitmentLabel}
                     </p>
                   </div>
-                  <Badge tone={property.available ? "green" : "rose"}>
-                    {property.available ? "Available" : "Waitlist"}
+                  <Badge tone={strategy.available ? "green" : "rose"}>
+                    {strategy.available ? "Open" : "Closed"}
                   </Badge>
                 </div>
               </div>
@@ -250,7 +250,7 @@ export function DemoConsole() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg">
               <MessageSquare className="h-5 w-5 text-blue-600" />
-              FAQ Quick Ask
+              Investor FAQ
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
@@ -273,7 +273,7 @@ export function DemoConsole() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg">
               <CalendarClock className="h-5 w-5 text-blue-600" />
-              Agent Workflow
+              Workflow Simulation
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">

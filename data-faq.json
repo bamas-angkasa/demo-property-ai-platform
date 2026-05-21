@@ -1,40 +1,40 @@
 {
   "faqs": [
     {
-      "id": "office-hours",
-      "question": "What are your office hours?",
-      "answer": "Our office hours are Monday to Friday, 9:00 AM to 6:00 PM. Saturday and Sunday viewings are available by appointment.",
-      "keywords": ["office", "hours", "open", "opening", "weekend", "saturday", "sunday"]
+      "id": "firm-overview",
+      "question": "What does the firm do?",
+      "answer": "The demo firm is positioned as a private investment and asset management business serving qualified investors, family offices, and institutional clients. The assistant can explain strategies at a high level and route detailed requests to the appropriate relationship manager.",
+      "keywords": ["firm", "company", "overview", "do", "business", "about"]
     },
     {
-      "id": "viewing-process",
-      "question": "How do I schedule a viewing?",
-      "answer": "To schedule a viewing, share the property you like, your preferred date and time, your name, and your phone number. Our agent will confirm the viewing slot.",
-      "keywords": ["viewing", "schedule", "tour", "visit", "appointment", "lihat", "survey"]
+      "id": "investment-strategies",
+      "question": "What investment strategies are available?",
+      "answer": "The mock strategies include growth equity, private credit, secondaries, and real assets co-investment. Any allocation discussion should be reviewed by a human relationship manager before being shared as advice.",
+      "keywords": ["strategy", "strategies", "fund", "funds", "investment", "available", "offering"]
     },
     {
-      "id": "required-documents",
-      "question": "What documents are required?",
-      "answer": "For most property applications, please prepare a valid ID, proof of income or employment, contact details, and any company documents if the buyer or tenant is a business.",
-      "keywords": ["document", "documents", "required", "apply", "application", "ktp", "income", "dokumen"]
+      "id": "investor-eligibility",
+      "question": "Am I eligible as an investor?",
+      "answer": "Eligibility depends on investor type, jurisdiction, accreditation status, investment objectives, risk tolerance, and minimum commitment. The assistant can collect preliminary information, but final suitability and compliance review must be handled by the firm.",
+      "keywords": ["eligible", "eligibility", "accredited", "qualified", "hnw", "family office", "institutional", "suitability"]
     },
     {
-      "id": "lead-capture",
-      "question": "What lead information do you need?",
-      "answer": "For basic lead capture, we need your name, phone number, preferred location, budget, property type, and desired viewing schedule.",
-      "keywords": ["lead", "contact", "phone", "name", "budget", "capture", "info"]
+      "id": "documents",
+      "question": "What documents can investors request?",
+      "answer": "Investors may request approved materials such as a firm overview, strategy factsheets, quarterly updates, onboarding requirements, and due diligence packs. Access to sensitive documents should depend on investor permission level.",
+      "keywords": ["document", "documents", "report", "factsheet", "deck", "update", "due diligence", "data room"]
     },
     {
-      "id": "property-availability",
-      "question": "How do I check property availability?",
-      "answer": "You can ask about availability by location, property type, bedroom count, or budget. The demo will check the mock property database and show matching available listings.",
-      "keywords": ["availability", "available", "stock", "listing", "property", "properties", "unit"]
+      "id": "meeting",
+      "question": "Can I arrange a meeting with investor relations?",
+      "answer": "Yes. The assistant can collect your name, organization, investor type, investment interest, preferred time, and contact details, then create a mock meeting request for investor relations review.",
+      "keywords": ["meeting", "schedule", "call", "appointment", "investor relations", "ir", "speak"]
     },
     {
-      "id": "human-escalation",
-      "question": "When should the chatbot escalate to a human?",
-      "answer": "The chatbot should escalate to a human agent for price negotiation, legal advice, financing decisions, custom contract terms, or complex ownership questions.",
-      "keywords": ["human", "agent", "escalate", "negotiation", "legal", "contract", "financing"]
+      "id": "compliance",
+      "question": "Can the AI give investment advice?",
+      "answer": "No. The assistant should not provide personalized investment advice, guarantees, return promises, legal advice, tax advice, or suitability decisions. Compliance-sensitive responses should be escalated to a human reviewer.",
+      "keywords": ["advice", "guarantee", "return", "performance", "legal", "tax", "compliance", "risk"]
     }
   ]
 }

@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Property AI Demo Platform",
-  description: "POC platform showing chatbot, AI assistant, and AI agent workflows for property businesses."
+  title: "Investor AI Operations Platform",
+  description: "POC platform showing investor communication, knowledge assistance, and controlled workflow automation."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

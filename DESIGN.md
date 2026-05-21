@@ -53,7 +53,7 @@ spacing:
 
 ## Brand & Style
 
-The product should feel like a calm, trustworthy property SaaS platform rather than a futuristic AI dashboard.
+The product should feel like a calm, trustworthy investor communication and operations SaaS platform rather than a futuristic AI dashboard.
 
 The core design direction is:
 

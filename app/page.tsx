@@ -16,27 +16,27 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
 const integrationHighlights = [
-  { icon: MessagesSquare, text: "Chat UI and lead capture" },
-  { icon: CalendarCheck, text: "Mock viewing schedule" },
-  { icon: ShieldCheck, text: "Human escalation path" },
-  { icon: DatabaseZap, text: "Extensible data layer" }
+  { icon: MessagesSquare, text: "Investor inquiry handling" },
+  { icon: CalendarCheck, text: "Meeting request workflow" },
+  { icon: ShieldCheck, text: "Compliance-aware escalation" },
+  { icon: DatabaseZap, text: "Permissioned knowledge layer" }
 ];
 
 const features = [
   {
     icon: Bot,
-    title: "AI Chatbot",
-    body: "Instant FAQ answers, office hours, viewing requirements, availability checks, and basic lead capture."
+    title: "Investor FAQ Assistant",
+    body: "Approved answers for firm overview, strategy information, documents, eligibility, and meeting requests."
   },
   {
     icon: BrainCircuit,
-    title: "AI Assistant",
-    body: "Consultative recommendations, listing comparisons, conversation summaries, and follow-up drafts."
+    title: "Investor Relations Copilot",
+    body: "Compares strategies at a high level, summarizes investor context, and drafts professional follow-up emails."
   },
   {
     icon: Workflow,
-    title: "AI Agent",
-    body: "Simulated workflow execution for qualification, CRM lead creation, scheduling, and follow-up."
+    title: "Controlled Workflow Agent",
+    body: "Simulates pre-qualification, CRM updates, meeting preparation, compliance checks, and audit-friendly action logs."
   }
 ];
 
@@ -46,13 +46,13 @@ export default function Home() {
       <SiteHeader />
       <section className="mx-auto grid min-h-[calc(100vh-4rem)] max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
         <div>
-          <Badge>Next-gen AI for real estate</Badge>
+          <Badge>AI for investor communication</Badge>
           <h1 className="mt-6 max-w-3xl text-5xl font-bold leading-[1.05] text-slate-950 sm:text-6xl">
-            Property AI Demo Platform
+            Investor AI Operations Platform
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-            A polished POC showing three levels of property automation: a fast FAQ chatbot, a consultative AI assistant,
-            and an AI agent that simulates lead qualification, CRM actions, viewing schedules, and follow-ups.
+            A polished POC for private investment and asset management teams: approved investor FAQs, an investor
+            relations copilot, and controlled workflow automation with human review and compliance guardrails.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg">
@@ -66,7 +66,7 @@ export default function Home() {
             </Button>
           </div>
           <div className="mt-10 grid max-w-2xl gap-3 sm:grid-cols-3">
-            {["Claude-ready API", "Mock CRM flow", "Vercel deployable"].map((item) => (
+            {["Claude-ready API", "Compliance guardrails", "Mock CRM workflow"].map((item) => (
               <div key={item} className="flex items-center gap-2 text-sm font-medium text-slate-600">
                 <CheckCircle2 className="h-4 w-4 text-emerald-500" />
                 {item}
@@ -81,16 +81,16 @@ export default function Home() {
               <div className="flex items-center justify-between border-b border-slate-200 pb-4">
                 <div>
                   <p className="font-mono text-xs uppercase tracking-widest text-blue-600">Live workflow preview</p>
-                  <h2 className="mt-2 text-2xl font-semibold text-slate-950">Friday viewing scheduled</h2>
+                  <h2 className="mt-2 text-2xl font-semibold text-slate-950">Investor meeting prepared</h2>
                 </div>
                 <DatabaseZap className="h-8 w-8 text-blue-600" />
               </div>
               <div className="mt-6 space-y-4">
                 {[
-                  ["Search", "2 matching listings found"],
-                  ["Qualify", "Budget, timing, and intent confirmed"],
-                  ["CRM", "Lead record created"],
-                  ["Calendar", "Friday 2:30 PM held"]
+                  ["Knowledge", "Approved materials retrieved"],
+                  ["Qualify", "Investor profile and allocation captured"],
+                  ["CRM", "Investor record created"],
+                  ["Review", "Compliance-sensitive items flagged"]
                 ].map(([label, text]) => (
                   <div key={label} className="flex items-center gap-4 rounded-xl bg-white p-4 shadow-sm">
                     <span className="h-2.5 w-2.5 rounded-full bg-blue-600" />
@@ -110,10 +110,10 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <Badge>Three demo tiers</Badge>
-            <h2 className="mt-4 text-3xl font-bold text-slate-950">Show chatbot vs assistant vs agent clearly</h2>
+            <h2 className="mt-4 text-3xl font-bold text-slate-950">Show FAQ vs copilot vs controlled workflow clearly</h2>
             <p className="mt-4 text-slate-600">
-              The client can see the difference between answering questions, providing staff-like assistance, and
-              executing a complete workflow with mock integrations.
+              The client can see the difference between approved investor answers, staff productivity support, and
+              operational workflow automation with human oversight.
             </p>
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-3">
@@ -147,10 +147,10 @@ export default function Home() {
         </div>
         <div className="flex flex-col justify-center">
           <Badge>POC positioning</Badge>
-          <h2 className="mt-4 text-4xl font-bold text-slate-950">Validate the flow before real integrations</h2>
+          <h2 className="mt-4 text-4xl font-bold text-slate-950">Validate investor workflows before real integrations</h2>
           <p className="mt-5 text-lg leading-8 text-slate-600">
-            The demo uses mock property data and mock actions today, then can evolve into real CRM, MLS, SMS, and
-            calendar integrations once the concept is approved.
+            The demo uses approved mock strategy data and simulated actions today, then can evolve into CRM, data room,
+            email, calendar, reporting, and permissioned document integrations once the workflow is validated.
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {integrationHighlights.map(({ icon: Icon, text }) => (
@@ -166,9 +166,9 @@ export default function Home() {
       <footer className="border-t border-slate-200 bg-white py-10">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 text-sm text-slate-400 sm:px-6 md:flex-row lg:px-8">
           <p>
-            <span className="font-bold text-slate-950">Prop<span className="text-blue-600">AI</span></span> Technologies
+            <span className="font-bold text-slate-950">Investor<span className="text-blue-600">AI</span></span> Operations
           </p>
-          <p>POC for property AI automation, mock integrations, and client validation.</p>
+          <p>POC for investor communication, operational workflows, and client validation.</p>
         </div>
       </footer>
     </main>
