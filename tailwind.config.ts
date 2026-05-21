@@ -14,28 +14,35 @@ const config: Config = {
         mono: ["var(--font-geist-mono)", "JetBrains Mono", "monospace"]
       },
       colors: {
-        background: "#020617",
-        foreground: "#dce1fb",
+        background: "#F8FAFC",
+        foreground: "#0F172A",
+        brand: {
+          50: "#EFF6FF",
+          100: "#DBEAFE",
+          500: "#3B82F6",
+          600: "#2563EB",
+          700: "#1D4ED8"
+        },
         obsidian: {
-          950: "#020617",
-          900: "#070d1f",
-          850: "#0c1324",
-          800: "#151b2d",
-          750: "#191f31",
-          700: "#23293c",
-          650: "#2e3447"
+          950: "#F8FAFC",
+          900: "#F1F5F9",
+          850: "#E2E8F0",
+          800: "#CBD5E1",
+          750: "#FFFFFF",
+          700: "#E5E7EB",
+          650: "#F8FAFC"
         },
         neon: {
-          cyan: "#22d3ee",
-          cyanSoft: "#8aebff",
+          cyan: "#2563EB",
+          cyanSoft: "#3B82F6",
           indigo: "#6366f1",
-          amber: "#ffb957",
-          rose: "#fb7185"
+          amber: "#D97706",
+          rose: "#E11D48"
         }
       },
       boxShadow: {
-        glow: "0 0 28px rgba(34, 211, 238, 0.22)",
-        panel: "inset 0 1px 0 rgba(255,255,255,0.06)"
+        glow: "0 10px 24px rgba(37, 99, 235, 0.16)",
+        panel: "0 12px 32px rgba(15, 23, 42, 0.06)"
       },
       borderRadius: {
         xl: "1rem"

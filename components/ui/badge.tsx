@@ -6,11 +6,11 @@ type BadgeProps = React.HTMLAttributes<HTMLSpanElement> & {
 };
 
 const tones = {
-  cyan: "border-cyan-400/35 bg-cyan-400/12 text-cyan-200",
-  green: "border-emerald-400/35 bg-emerald-400/12 text-emerald-200",
-  amber: "border-amber-400/35 bg-amber-400/12 text-amber-200",
-  rose: "border-rose-400/35 bg-rose-400/12 text-rose-200",
-  slate: "border-slate-600/60 bg-slate-800/70 text-slate-300"
+  cyan: "border-blue-200 bg-blue-50 text-blue-700",
+  green: "border-emerald-200 bg-emerald-50 text-emerald-700",
+  amber: "border-amber-200 bg-amber-50 text-amber-700",
+  rose: "border-rose-200 bg-rose-50 text-rose-700",
+  slate: "border-slate-200 bg-slate-100 text-slate-600"
 };
 
 export function Badge({ className, tone = "cyan", ...props }: BadgeProps) {

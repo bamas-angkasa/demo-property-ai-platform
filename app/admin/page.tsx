@@ -27,8 +27,8 @@ export default function AdminPage() {
         <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
           <div>
             <Badge>Enterprise admin</Badge>
-            <h1 className="mt-4 text-4xl font-bold text-white sm:text-5xl">Operational Overview</h1>
-            <p className="mt-3 text-lg text-slate-300">Real-time management of your AI-driven property ecosystem.</p>
+            <h1 className="mt-4 text-4xl font-bold text-slate-950 sm:text-5xl">Operational Overview</h1>
+            <p className="mt-3 text-lg text-slate-600">Real-time management of your AI-driven property ecosystem.</p>
           </div>
           <div className="flex gap-3">
             <Button variant="secondary">
@@ -46,7 +46,7 @@ export default function AdminPage() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle className="flex items-center gap-2">
-                <UsersRound className="h-5 w-5 text-neon-cyan" />
+                <UsersRound className="h-5 w-5 text-blue-600" />
                 Active Leads
               </CardTitle>
               <Badge>24 new today</Badge>
@@ -54,7 +54,7 @@ export default function AdminPage() {
             <CardContent className="p-0">
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[720px] text-left">
-                  <thead className="bg-slate-900/70 font-mono text-xs uppercase tracking-widest text-slate-300">
+                  <thead className="bg-slate-50 font-mono text-xs uppercase tracking-widest text-slate-500">
                     <tr>
                       <th className="px-6 py-4">Lead name</th>
                       <th className="px-6 py-4">Contact</th>
@@ -65,18 +65,18 @@ export default function AdminPage() {
                   </thead>
                   <tbody>
                     {leads.map((lead) => (
-                      <tr key={lead.contact} className="border-t border-slate-800">
+                      <tr key={lead.contact} className="border-t border-slate-100">
                         <td className="px-6 py-5">
                           <div className="flex items-center gap-3">
-                            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-cyan-400/40 bg-cyan-400/15 text-sm font-semibold text-cyan-200">
+                            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 text-sm font-semibold text-blue-600">
                               {lead.initials}
                             </span>
-                            <span className="font-semibold text-slate-100">{lead.name}</span>
+                            <span className="font-semibold text-slate-950">{lead.name}</span>
                           </div>
                         </td>
-                        <td className="px-6 py-5 text-slate-300">{lead.contact}</td>
-                        <td className="px-6 py-5 text-slate-300">{lead.interest}</td>
-                        <td className="px-6 py-5 text-slate-300">{lead.budget}</td>
+                        <td className="px-6 py-5 text-slate-600">{lead.contact}</td>
+                        <td className="px-6 py-5 text-slate-600">{lead.interest}</td>
+                        <td className="px-6 py-5 text-slate-600">{lead.budget}</td>
                         <td className="px-6 py-5">
                           <Badge tone={statusTone(lead.status) as "cyan" | "green" | "amber"}>{lead.status}</Badge>
                         </td>
@@ -91,19 +91,19 @@ export default function AdminPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <CalendarDays className="h-5 w-5 text-neon-cyan" />
+                <CalendarDays className="h-5 w-5 text-blue-600" />
                 Upcoming Viewings
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-5">
               {appointments.map((appointment, index) => (
-                <div key={appointment.title} className="relative border-l border-slate-700 pl-6">
-                  <span className="absolute -left-1.5 top-1 h-3 w-3 rounded-full bg-neon-cyan shadow-glow" />
-                  <p className="font-mono text-xs uppercase tracking-widest text-neon-cyan">
+                <div key={appointment.title} className="relative border-l border-slate-200 pl-6">
+                  <span className="absolute -left-1.5 top-1 h-3 w-3 rounded-full bg-blue-600" />
+                  <p className="font-mono text-xs uppercase tracking-widest text-blue-600">
                     {index === 0 ? "Today" : appointment.time}
                   </p>
-                  <h3 className="mt-2 font-semibold text-white">{appointment.title}</h3>
-                  <p className="text-sm text-slate-400">With: {appointment.person}</p>
+                  <h3 className="mt-2 font-semibold text-slate-950">{appointment.title}</h3>
+                  <p className="text-sm text-slate-500">With: {appointment.person}</p>
                 </div>
               ))}
               <Button variant="secondary" className="w-full">Schedule New Appointment</Button>
@@ -112,10 +112,10 @@ export default function AdminPage() {
         </div>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
-          <Card className="cyan-top">
+          <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Bot className="h-5 w-5 text-neon-cyan" />
+                <Bot className="h-5 w-5 text-blue-600" />
                 Autonomous Agent Logs
               </CardTitle>
             </CardHeader>
@@ -124,14 +124,14 @@ export default function AdminPage() {
                 const Icon = log.icon;
                 return (
                   <div key={`${log.actor}-${log.time}`} className="flex gap-4">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-400/10 text-neon-cyan">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                       <Icon className="h-5 w-5" />
                     </span>
                     <div>
-                      <p className="font-semibold text-white">
+                      <p className="font-semibold text-slate-950">
                         {log.actor} <span className="ml-2 font-mono text-xs font-normal text-slate-500">{log.time}</span>
                       </p>
-                      <p className="mt-1 text-slate-300">{log.action}</p>
+                      <p className="mt-1 text-slate-600">{log.action}</p>
                     </div>
                   </div>
                 );
@@ -142,19 +142,19 @@ export default function AdminPage() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle className="flex items-center gap-2">
-                <MessageSquareText className="h-5 w-5 text-slate-300" />
+                <MessageSquareText className="h-5 w-5 text-slate-500" />
                 Conversational Insights
               </CardTitle>
               <Badge>View all</Badge>
             </CardHeader>
             <CardContent className="space-y-4">
               {conversations.map((conversation) => (
-                <div key={conversation.title} className="rounded-xl border border-slate-800 bg-slate-950/40 p-4">
+                <div key={conversation.title} className="rounded-xl bg-slate-50 p-4">
                   <div className="flex justify-between gap-3">
-                    <h3 className="font-semibold text-white">{conversation.title}</h3>
+                    <h3 className="font-semibold text-slate-950">{conversation.title}</h3>
                     <span className="text-xs text-slate-500">{conversation.time}</span>
                   </div>
-                  <p className="mt-3 text-sm italic leading-6 text-slate-300">"{conversation.summary}"</p>
+                  <p className="mt-3 text-sm italic leading-6 text-slate-600">"{conversation.summary}"</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {conversation.tags.map((tag) => (
                       <Badge key={tag} tone={tag === "Human needed" ? "rose" : "slate"}>{tag}</Badge>
@@ -166,9 +166,9 @@ export default function AdminPage() {
           </Card>
         </div>
 
-        <div className="mt-12 flex items-center justify-between border-t border-slate-800 pt-8 text-sm text-slate-400">
+        <div className="mt-12 flex items-center justify-between border-t border-slate-200 pt-8 text-sm text-slate-500">
           <p>
-            <span className="font-bold text-white">Prop<span className="text-neon-cyan">AI</span></span> Technologies
+            <span className="font-bold text-slate-950">Prop<span className="text-blue-600">AI</span></span> Technologies
           </p>
           <p className="flex items-center gap-2">
             <Settings className="h-4 w-4" />

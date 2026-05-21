@@ -134,7 +134,7 @@ export function DemoConsole() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-      <Card className="cyan-top overflow-hidden">
+      <Card className="overflow-hidden">
         <CardHeader className="space-y-4">
           <div className="flex flex-wrap gap-2">
             {tabs.map((tab) => {
@@ -146,8 +146,8 @@ export function DemoConsole() {
                   className={cn(
                     "flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold transition",
                     mode === tab.id
-                      ? "border-neon-cyan bg-cyan-400/15 text-neon-cyan shadow-glow"
-                      : "border-slate-700 bg-slate-900/40 text-slate-300 hover:border-cyan-400/60"
+                      ? "border-blue-600 bg-blue-50 text-blue-700"
+                      : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
                   )}
                 >
                   <Icon className="h-4 w-4" />
@@ -159,13 +159,13 @@ export function DemoConsole() {
           <div>
             <Badge>{mode}</Badge>
             <CardTitle className="mt-3 flex items-center gap-2">
-              <ActiveIcon className="h-5 w-5 text-neon-cyan" />
+              <ActiveIcon className="h-5 w-5 text-blue-600" />
               {activeTab.label}
             </CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-5">
-          <div className="min-h-[440px] space-y-4 rounded-xl border border-slate-800 bg-obsidian-950/45 p-4">
+          <div className="min-h-[480px] space-y-5 rounded-2xl bg-slate-50 p-5">
             {messages[mode].map((message, index) => (
               <div
                 key={`${message.role}-${index}`}
@@ -175,8 +175,8 @@ export function DemoConsole() {
                   className={cn(
                     "max-w-[86%] whitespace-pre-line rounded-2xl px-4 py-3 text-sm leading-6",
                     message.role === "user"
-                      ? "bg-neon-cyan text-slate-950"
-                      : "border border-slate-700 bg-slate-900/75 text-slate-100"
+                      ? "bg-blue-600 text-white shadow-sm"
+                      : "bg-white text-slate-800 shadow-sm ring-1 ring-slate-200"
                   )}
                 >
                   {message.content}
@@ -184,7 +184,7 @@ export function DemoConsole() {
               </div>
             ))}
             {loading && (
-              <div className="flex items-center gap-2 text-sm text-cyan-200">
+              <div className="flex items-center gap-2 text-sm text-blue-600">
                 <Loader2 className="h-4 w-4 animate-spin" />
                 Thinking through the property data...
               </div>
@@ -194,7 +194,7 @@ export function DemoConsole() {
             <input
               value={input}
               onChange={(event) => setInput(event.target.value)}
-              className="min-h-12 flex-1 rounded-lg border border-slate-700 bg-slate-950/60 px-4 text-sm text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-neon-cyan focus:shadow-glow"
+              className="min-h-12 flex-1 rounded-lg border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100"
               placeholder="Ask the demo..."
             />
             <Button type="submit" className="min-h-12">
@@ -210,7 +210,7 @@ export function DemoConsole() {
                   changeMode(tab.id);
                   setInput(tab.prompt);
                 }}
-                className="rounded-full border border-slate-700 px-3 py-1.5 text-xs text-slate-300 hover:border-neon-cyan hover:text-neon-cyan"
+                className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-600 hover:border-blue-600 hover:text-blue-600"
               >
                 {tab.prompt}
               </button>
@@ -220,20 +220,20 @@ export function DemoConsole() {
       </Card>
 
       <aside className="space-y-6">
-        <Card className="cyan-top">
+        <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg">
-              <Sparkles className="h-5 w-5 text-neon-cyan" />
+              <Sparkles className="h-5 w-5 text-blue-600" />
               Demo Context
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             {properties.slice(0, 3).map((property) => (
-              <div key={property.id} className="rounded-xl border border-slate-800 bg-slate-950/40 p-4">
+              <div key={property.id} className="rounded-xl bg-slate-50 p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="font-semibold text-slate-50">{property.name}</p>
-                    <p className="mt-1 text-sm text-slate-400">
+                    <p className="font-semibold text-slate-950">{property.name}</p>
+                    <p className="mt-1 text-sm text-slate-500">
                       {property.priceLabel} | {property.bedrooms ?? "N/A"}BR | {property.location}
                     </p>
                   </div>
@@ -249,7 +249,7 @@ export function DemoConsole() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg">
-              <MessageSquare className="h-5 w-5 text-neon-cyan" />
+              <MessageSquare className="h-5 w-5 text-blue-600" />
               FAQ Quick Ask
             </CardTitle>
           </CardHeader>
@@ -261,7 +261,7 @@ export function DemoConsole() {
                   changeMode("chatbot");
                   setInput(faq.question);
                 }}
-                className="w-full rounded-lg border border-slate-800 bg-slate-950/40 px-3 py-2 text-left text-sm text-slate-300 transition hover:border-neon-cyan hover:text-neon-cyan"
+                className="w-full rounded-lg bg-slate-50 px-3 py-2 text-left text-sm text-slate-600 transition hover:bg-blue-50 hover:text-blue-700"
               >
                 {faq.question}
               </button>
@@ -269,10 +269,10 @@ export function DemoConsole() {
           </CardContent>
         </Card>
 
-        <Card className="cyan-top">
+        <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg">
-              <CalendarClock className="h-5 w-5 text-neon-cyan" />
+              <CalendarClock className="h-5 w-5 text-blue-600" />
               Agent Workflow
             </CardTitle>
           </CardHeader>
@@ -281,19 +281,19 @@ export function DemoConsole() {
               const Icon = step.icon;
               const state = stepStates[step.id];
               return (
-                <div key={step.id} className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-950/40 p-3">
+                <div key={step.id} className="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
                   <span
                     className={cn(
                       "flex h-9 w-9 items-center justify-center rounded-lg border",
-                      state === "completed" && "border-emerald-400/40 bg-emerald-400/15 text-emerald-200",
-                      state === "running" && "border-cyan-400/50 bg-cyan-400/15 text-cyan-200",
-                      state === "pending" && "border-slate-700 bg-slate-900 text-slate-400"
+                      state === "completed" && "border-emerald-200 bg-emerald-50 text-emerald-600",
+                      state === "running" && "border-blue-200 bg-blue-50 text-blue-600",
+                      state === "pending" && "border-slate-200 bg-white text-slate-400"
                     )}
                   >
                     {state === "completed" ? <CheckCircle2 className="h-4 w-4" /> : <Icon className="h-4 w-4" />}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-slate-100">{step.label}</p>
+                    <p className="text-sm font-semibold text-slate-800">{step.label}</p>
                     <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">{state}</p>
                   </div>
                 </div>
@@ -304,7 +304,7 @@ export function DemoConsole() {
               Run Current Goal
             </Button>
             {logs.length > 0 && (
-              <div className="space-y-2 border-t border-slate-800 pt-3">
+              <div className="space-y-2 border-t border-slate-100 pt-3">
                 {logs.slice(0, 4).map((log, index) => (
                   <p key={`${log}-${index}`} className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
                     {log}
